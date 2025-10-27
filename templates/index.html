@@ -49,21 +49,26 @@
 </div>
 
 <div class="container">
-<ul id="navigation" style="list-style: none; padding: 0; color: black;">
-  <h2>My Notes</h2>
+  <ul id="navigation" style="list-style: none; padding: 0; color: black;">
+    <h2>My Notes</h2>
     {% for item in newDocs %}
-    <li class="mb-2">
-      <strong>{{ item.title or 'Untitled' }}</strong><br>
-      <small>{{ item.desc or '' }}</small>
-      {% if item.important %}
-        <span class="badge badge-danger ml-2">Important</span>
-      {% endif %}
-    </li>
-  {% else %}
-    <li>No notes found</li>
-  {% endfor %}
-</ul>
+      <li class="mb-2">
+        <strong>{{ item.title or 'Untitled' }}</strong><br>
+        <small>{{ item.desc or '' }}</small>
 
+        {% if item.important %}
+          <span class="badge badge-danger ml-2">Important</span>
+        {% endif %}
+
+        <!-- Delete button -->
+        <form action="/delete/{{ item.id }}" method="post" onsubmit="return confirm('Are you sure you want to delete this note?');">
+          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </li>
+    {% else %}
+      <li>No notes found</li>
+    {% endfor %}
+  </ul>
 </div>
 
 
